@@ -410,7 +410,7 @@ class RepositoryTests(unittest.TestCase):
         self.assertEqual(build.count("ref: ${{ github.sha }}"), 3)
         self.assertIn("group: repository-release", build)
         self.assertIn("cancel-in-progress: false", build)
-        self.assertIn("needs: [version, build-windows]", build)
+        self.assertIn("needs: [version, build-windows, sign-windows, verify-signed-windows]", build)
         self.assertIn("if-no-files-found: error", build)
         gates = ["build x64", "verify universal binary", "merge Windows binaries",
                  "- name: codesign", "codesign --verify", "notarytool submit",
